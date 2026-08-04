@@ -18,12 +18,24 @@ from django.contrib import admin
 from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
+from django.contrib.sitemaps.views import sitemap
+
+from .sitemaps import StaticViewSitemap, BlogPostSitemap
+from applications.home.views import robots_txt
+
+sitemaps = {
+    'paginas': StaticViewSitemap,
+    'blog': BlogPostSitemap,
+}
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include('applications.home.urls')),
-    path('inicio/', include('applications.home.urls')),
     path('blog/', include('applications.blog.urls')),
+
+    # SEO: mapa del sitio para buscadores + robots.txt
+    path('sitemap.xml', sitemap, {'sitemaps': sitemaps}, name='sitemap'),
+    path('robots.txt', robots_txt, name='robots_txt'),
 ]
 
 if settings.DEBUG:

@@ -7,16 +7,36 @@
     <title>{% block title %}Olvin Duarte — Desarrollo web, sistemas y redes{% endblock %}</title>
     <meta name="description" content="{% block description %}Ficha técnica personal de Olvin Duarte: desarrollo web con Django, sistemas microinformáticos, redes y mantenimiento técnico.{% endblock %}">
 
+    <!-- URL canónica: evita que Google indexe la misma página con distintos parámetros -->
+    <link rel="canonical" href="{{ request.build_absolute_uri }}">
+
     <link rel="icon" type="image/svg+xml" href="{% static 'img/favicon.svg' %}">
     <meta name="theme-color" content="#0b1e33">
 
+    <!-- Open Graph / Twitter: como se ve el link al compartirlo -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Olvin Duarte">
     <meta property="og:title" content="{% block og_title %}Olvin Duarte — Desarrollo web, sistemas y redes{% endblock %}">
     <meta property="og:description" content="{% block og_description %}Ficha técnica personal: proyectos, bitácora y contacto de Olvin Duarte.{% endblock %}">
-    <meta property="og:image" content="{% block og_image %}{{ request.scheme }}://{{ request.get_host }}/media/portfolio/ChatGPT_Image_21_sept_2025_23_08_35.png{% endblock %}">
+    <meta property="og:image" content="{% block og_image %}{{ request.scheme }}://{{ request.get_host }}/media/portfolio/ChatGPT_Image_21_sept_2025_23_08_35.jpg{% endblock %}">
     <meta property="og:url" content="{{ request.build_absolute_uri }}">
     <meta name="twitter:card" content="summary_large_image">
+
+    <!-- Datos estructurados: le dicen a Google que esto es una persona/profesional -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Olvin Duarte",
+        "url": "{{ request.scheme }}://{{ request.get_host }}{% url 'home' %}",
+        "jobTitle": "Desarrollador web y técnico en sistemas microinformáticos y redes",
+        "knowsAbout": ["Django", "Python", "Redes locales", "Seguridad informática", "Desarrollo web", "Mantenimiento de sistemas"],
+        "worksFor": {
+            "@type": "Organization",
+            "name": "euskodev.eus"
+        }
+    }
+    </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,6 +45,7 @@
 </head>
 <body>
 
+<!-- ============ NAVEGACIÓN ============ -->
 <nav class="site-nav">
     <a class="nav-mark" href="{% url 'home' %}" aria-label="Ir al inicio">
         OD_<span class="cursor"></span>

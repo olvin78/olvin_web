@@ -3,6 +3,7 @@
 {% block title %}Olvin Duarte — Desarrollo web, sistemas y redes{% endblock %}
 
 {% block hero %}
+<!-- ============ HERO — presentación + ficha tipo datasheet ============ -->
 <section class="hero grid-field">
   <div class="hero-grid">
     <div class="reveal is-visible">
@@ -33,6 +34,7 @@
 
 {% block content %}
 
+<!-- ============ 01. SOBRE MÍ — diagrama Web/Sistemas/Redes ============ -->
 <section class="sheet grid-field" id="sobre-mi">
   <span class="sheet-number mono">HOJA 01/05</span>
   <div class="sheet-inner">
@@ -95,6 +97,7 @@
   </div>
 </section>
 
+<!-- ============ 02. PROYECTOS — datos reales de applications.portfolio ============ -->
 <section class="sheet sheet-paper" id="proyectos">
   <span class="sheet-number mono">HOJA 02/05</span>
   <div class="sheet-inner">
@@ -110,9 +113,9 @@
       {% for project in projects %}
       <article class="blueprint-card {% if forloop.first %}is-lead{% else %}is-support{% endif %}">
         {% if project.image %}
-          <img src="{{ project.image.url }}" alt="{{ project.title }}">
+          <img src="{{ project.image.url }}" alt="{{ project.title }}" loading="lazy">
         {% else %}
-          <img src="/media/portfolio/ChatGPT_Image_21_sept_2025_23_08_35.png" alt="{{ project.title }}">
+          <img src="/media/portfolio/ChatGPT_Image_21_sept_2025_23_08_35.jpg" alt="{{ project.title }}" loading="lazy">
         {% endif %}
         <span class="blueprint-tag">Proyecto</span>
         <div class="blueprint-copy">
@@ -138,6 +141,7 @@
   </div>
 </section>
 
+<!-- ============ 03. BITÁCORA — últimos 3 posts (home/views._base_context) ============ -->
 <section class="sheet grid-field">
   <span class="sheet-number mono">HOJA 03/05</span>
   <div class="sheet-inner">
@@ -176,6 +180,7 @@
   </div>
 </section>
 
+<!-- ============ 04. STACK TÉCNICO — applications.technologies, ordenado por Technology.order ============ -->
 <section class="sheet sheet-paper" id="stack">
   <span class="sheet-number mono">HOJA 04/05</span>
   <div class="sheet-inner">
@@ -191,7 +196,7 @@
       {% for tech in technologies %}
       <div class="legend-item">
         <span class="legend-index mono">{{ forloop.counter|stringformat:"02d" }}</span>
-        {% if tech.image %}<img src="{{ tech.image.url }}" alt="">{% endif %}
+        {% if tech.image %}<img src="{{ tech.image.url }}" alt="" loading="lazy">{% endif %}
         <span>{{ tech.name }}</span>
       </div>
       {% empty %}
@@ -201,6 +206,7 @@
   </div>
 </section>
 
+<!-- ============ 05. CONTACTO — formulario POST a applications.home.views.contact_view ============ -->
 <section class="sheet grid-field" id="contacto">
   <span class="sheet-number mono">HOJA 05/05</span>
   <div class="sheet-inner">
@@ -253,6 +259,7 @@
   </div>
 </section>
 
+<!-- Modal: pide confirmación si el formulario se envía sin teléfono (ver static/js/site.js) -->
 <div class="modal-veil" id="phoneModal">
   <div class="modal-box">
     <h3>¿Sin teléfono?</h3>

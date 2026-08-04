@@ -41,7 +41,7 @@
         <article class="related-card">
           {% if item.main_image %}
           <div class="frame-img">
-            <img src="{{ item.main_image.url }}" alt="{{ item.title }}">
+            <img src="{{ item.main_image.url }}" alt="{{ item.title }}" loading="lazy">
           </div>
           {% endif %}
           <div class="related-body">

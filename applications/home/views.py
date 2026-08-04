@@ -1,3 +1,4 @@
+from django.http import HttpResponse
 from django.shortcuts import render
 from django.core.mail import send_mail
 from django.conf import settings
@@ -50,3 +51,14 @@ Mensaje:
             })
 
     return render(request, 'home/index.html', _base_context())
+
+
+def robots_txt(request):
+    """robots.txt con la URL absoluta del sitemap (depende del dominio real)."""
+    sitemap_url = request.build_absolute_uri('/sitemap.xml')
+    lines = [
+        'User-agent: *',
+        'Allow: /',
+        f'Sitemap: {sitemap_url}',
+    ]
+    return HttpResponse('\n'.join(lines), content_type='text/plain')
