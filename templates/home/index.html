@@ -1,244 +1,267 @@
 {% extends "base.html" %}
 
-{% block title %}Olvin Duarte - Full Stack Developer{% endblock %}
+{% block title %}Olvin Duarte — Desarrollo web, sistemas y redes{% endblock %}
+
+{% block hero %}
+<section class="hero grid-field">
+  <div class="hero-grid">
+    <div class="reveal is-visible">
+      <p class="hero-kicker"><span class="dot"></span>Ficha técnica personal</p>
+      <h1 class="display-heading hero-title">Construyo sistemas que <em>funcionan</em> y páginas que <em>se sienten bien</em>.</h1>
+      <p class="hero-lede">
+        Soy Olvin Duarte: técnico en sistemas microinformáticos y redes, y desarrollador web.
+        Diseño y construyo el frontend, el backend con Django y la base técnica —redes, seguridad,
+        mantenimiento— que sostiene todo por dentro.
+      </p>
+      <div class="hero-actions">
+        <a href="#proyectos" class="btn btn-plug">Ver proyectos →</a>
+        <a href="{% url 'blog_index' %}" class="btn btn-outline">Leer bitácora</a>
+      </div>
+    </div>
+    <div class="hero-panel corner-frame reveal is-visible" style="transition-delay: .15s;">
+      <span class="cf-tr"></span><span class="cf-br"></span>
+      <div class="panel-head"><span>spec_sheet // OD-01</span><span>rev. 2026</span></div>
+      <div class="panel-row"><span>Rol</span><strong>Full-Stack &amp; Técnico</strong></div>
+      <div class="panel-row"><span>Stack</span><strong>Python · Django · JS</strong></div>
+      <div class="panel-row"><span>Sistemas</span><strong>Redes · Seguridad</strong></div>
+      <div class="panel-row"><span>Base</span><strong>España</strong></div>
+      <div class="panel-row"><span>Estado</span><strong>Disponible</strong></div>
+    </div>
+  </div>
+</section>
+{% endblock %}
 
 {% block content %}
-<section class="manifest-section mb-5">
-  <div class="manifest-number">01</div>
-  <div class="row g-5 align-items-end">
-    <div class="col-lg-7">
-      <p class="eyebrow">Sobre mí</p>
-      <h2 class="section-title">Una web bonita necesita diseño, código y una base técnica fiable.</h2>
-    </div>
-    <div class="col-lg-5">
-      <p class="section-copy mb-4">
-        Soy <strong>Olvin Duarte</strong>, creador y constructor de páginas web, técnico en sistemas microinformáticos y redes, y colaborador de <strong>euskodev.eus</strong>. Trabajo la parte visual, el código y la base técnica para que cada proyecto se vea profesional y funcione con estabilidad.
-      </p>
-  <div class="inline-stats">
-        <span><strong>Web</strong> páginas modernas</span>
-        <span><strong>Sistemas</strong> montaje y soporte</span>
-        <span><strong>Redes</strong> seguridad y mantenimiento</span>
+
+<section class="sheet grid-field" id="sobre-mi">
+  <span class="sheet-number mono">HOJA 01/05</span>
+  <div class="sheet-inner">
+    <div class="schema-layout">
+      <div class="reveal">
+        <p class="eyebrow-line">01 <span class="tick">//</span> Sobre mí</p>
+        <h2 class="display-heading" style="font-size: clamp(1.9rem, 4vw, 2.9rem); margin-bottom: 1.2rem;">
+          Tres disciplinas, <em>un mismo criterio</em>.
+        </h2>
+        <div class="schema-copy">
+          <p>
+            Empecé por dentro de las máquinas: montaje de equipos, redes locales, mantenimiento y
+            seguridad informática. Ese entrenamiento en sistemas es la base sobre la que construyo
+            cada web: entiendo cómo se sirve, cómo se protege y cómo se mantiene, no solo cómo se ve.
+          </p>
+          <p>
+            Después llegó el desarrollo web: HTML, CSS, JavaScript, Python y Django para dar forma
+            visual y funcional a esas bases técnicas. Colaboro con <strong>euskodev.eus</strong> y
+            construyo proyectos propios de principio a fin.
+          </p>
+        </div>
+        <div class="schema-tags">
+          <span>Redes locales</span>
+          <span>Seguridad básica</span>
+          <span>Django &amp; Python</span>
+          <span>Diseño responsive</span>
+          <span>Mantenimiento técnico</span>
+        </div>
+      </div>
+
+      <div class="schema-diagram reveal">
+        <svg viewBox="0 0 600 300" role="img" aria-label="Diagrama: Olvin conectado a Web, Sistemas y Redes">
+          <path class="trace-path" d="M300 150 L300 45"></path>
+          <path class="trace-path" d="M300 150 L182 220"></path>
+          <path class="trace-path" d="M300 150 L418 220"></path>
+
+          <path class="trace-pulse" d="M300 150 L300 45"></path>
+          <path class="trace-pulse" d="M300 150 L182 220"></path>
+          <path class="trace-pulse" d="M300 150 L418 220"></path>
+
+          <g class="schema-node hub">
+            <circle cx="300" cy="150" r="26"></circle>
+            <text x="300" y="154" text-anchor="middle">OD</text>
+          </g>
+          <g class="schema-node">
+            <circle cx="300" cy="45" r="20"></circle>
+            <text x="300" y="49" text-anchor="middle">WEB</text>
+          </g>
+          <g class="schema-node">
+            <circle cx="182" cy="220" r="20"></circle>
+            <text x="182" y="224" text-anchor="middle">SISTEMAS</text>
+          </g>
+          <g class="schema-node">
+            <circle cx="418" cy="220" r="20"></circle>
+            <text x="418" y="224" text-anchor="middle">REDES</text>
+          </g>
+        </svg>
       </div>
     </div>
   </div>
 </section>
 
-<section class="trust-strip mb-5" aria-label="Colaboración profesional">
-  <span>Colaborador de</span>
-  <strong>euskodev.eus</strong>
-  <p>Experiencia conectando desarrollo web, soporte técnico, redes y soluciones digitales para proyectos reales.</p>
-</section>
-
-<section class="case-study mb-5">
-  <div class="case-copy">
-    <p class="eyebrow">Ejemplo de proyecto</p>
-    <h2>Una web para un negocio que necesita verse serio y recibir contactos.</h2>
-    <p>
-      Imagina una clínica, restaurante, estudio creativo o marca personal. La solución sería una web moderna, formulario, blog, panel de administración, estructura SEO básica y una configuración técnica preparada para trabajar de forma segura.
-    </p>
-  </div>
-  <div class="case-points">
-    <div><strong>01</strong><span>Diseño visual adaptado a la marca</span></div>
-    <div><strong>02</strong><span>Panel Django para gestionar contenido</span></div>
-    <div><strong>03</strong><span>Red local, copias y seguridad básica</span></div>
-    <div><strong>04</strong><span>Responsive perfecto para móvil y escritorio</span></div>
-  </div>
-</section>
-
-<section class="split-showcase mb-5">
-  <div class="split-image">
-    <img src="/media/blog/jay-mantri-TFyi0QOx08c-unsplash.jpg" alt="Espacio creativo de desarrollo web">
-  </div>
-  <div class="split-content">
-    <p class="eyebrow">Mi enfoque</p>
-    <h2>Diseño con intención. Código con estructura.</h2>
-    <p>
-      Me interesa que cada sección tenga una razón: guiar, explicar, vender o generar confianza. Por eso mezclo diseño visual, arquitectura Django, redes, seguridad básica, mantenimiento y detalles interactivos.
-    </p>
-    <a href="#contacto" class="arrow-link">Contarme tu idea <span>→</span></a>
-  </div>
-</section>
-
-<section class="process-section mb-5">
-  <div class="section-heading text-center mx-auto">
-    <p class="eyebrow">Servicios</p>
-    <h2 class="section-title">Puedo ayudarte desde la idea hasta una web lista para enseñar.</h2>
-  </div>
-
-  <div class="process-list">
-    <article class="process-item">
-      <span>01</span>
-      <div>
-        <h3>Creación y remodelación web</h3>
-        <p>Construyo páginas web desde cero o transformo una web plana en una experiencia moderna, responsive y con personalidad.</p>
-      </div>
-    </article>
-    <article class="process-item">
-      <span>02</span>
-      <div>
-        <h3>Landing pages, portfolios y sitios corporativos</h3>
-        <p>Páginas pensadas para presentarte bien, explicar lo que haces y convertir visitas en oportunidades reales.</p>
-      </div>
-    </article>
-    <article class="process-item">
-      <span>03</span>
-      <div>
-        <h3>Aplicaciones y paneles con Django</h3>
-        <p>Paneles, blogs, formularios, bases de datos, autenticación, administración e integraciones reales.</p>
-      </div>
-    </article>
-    <article class="process-item">
-      <span>04</span>
-      <div>
-        <h3>Sistemas, redes y mantenimiento</h3>
-        <p>Montaje de equipos, mantenimiento, redes locales, seguridad informática básica, backups y soporte técnico.</p>
-      </div>
-    </article>
-  </div>
-</section>
-
-<section class="projects-showcase mb-5" id="proyectos">
-  <div class="projects-header">
-    <div>
-      <p class="eyebrow">Portafolio</p>
-      <h2 class="section-title">Proyectos con presencia visual.</h2>
+<section class="sheet sheet-paper" id="proyectos">
+  <span class="sheet-number mono">HOJA 02/05</span>
+  <div class="sheet-inner">
+    <div class="sheet-header reveal">
+      <p class="eyebrow-line">02 <span class="tick">//</span> Portafolio</p>
+      <h2 class="display-heading" style="font-size: clamp(1.9rem, 4vw, 2.9rem); margin-bottom: 0.9rem;">
+        Proyectos <em>construidos</em>, no maquetas.
+      </h2>
+      <p class="sheet-copy">Trabajos reales, cargados y editados desde mi panel de administración.</p>
     </div>
-    <p class="section-copy">Trabajos reales, cargados y editados desde mi panel de administración.</p>
-  </div>
 
-  <div class="project-feature-grid">
-    {% for project in projects %}
-    <article class="project-feature {% if forloop.first %}feature-large{% else %}feature-small{% endif %}">
-      {% if project.image %}
-        <img src="{{ project.image.url }}" alt="{{ project.title }}">
-      {% else %}
-        <img src="/media/portfolio/ChatGPT_Image_21_sept_2025_23_08_35.png" alt="{{ project.title }}">
-      {% endif %}
-      <div class="project-overlay">
-        <span>Proyecto</span>
-        <h3>{{ project.title }}</h3>
-        {% if forloop.first and project.description %}
-          <p>{{ project.description|truncatewords:26 }}</p>
-        {% elif project.subtitle %}
-          <p>{{ project.subtitle }}</p>
+    <div class="blueprint-grid reveal">
+      {% for project in projects %}
+      <article class="blueprint-card {% if forloop.first %}is-lead{% else %}is-support{% endif %}">
+        {% if project.image %}
+          <img src="{{ project.image.url }}" alt="{{ project.title }}">
+        {% else %}
+          <img src="/media/portfolio/ChatGPT_Image_21_sept_2025_23_08_35.png" alt="{{ project.title }}">
         {% endif %}
-        {% if project.url %}<a href="{{ project.url }}" target="_blank" rel="noopener">Ver detalles</a>{% endif %}
-      </div>
-    </article>
-    {% endfor %}
-    <article class="project-feature feature-cta {% if projects|length <= 1 %}feature-cta-tall{% endif %}">
-      <div class="project-cta-inner">
-        <span>Próximo proyecto</span>
-        <h3>¿Y si el siguiente es el tuyo?</h3>
-        <p>Cuéntame tu idea y le damos forma juntos, desde el diseño hasta la base técnica.</p>
-        <a href="#contacto" class="arrow-link">Hablemos del proyecto <span>→</span></a>
-      </div>
-    </article>
+        <span class="blueprint-tag">Proyecto</span>
+        <div class="blueprint-copy">
+          <h3>{{ project.title }}</h3>
+          {% if forloop.first and project.description %}
+            <p>{{ project.description|truncatewords:26 }}</p>
+          {% elif project.subtitle %}
+            <p>{{ project.subtitle }}</p>
+          {% endif %}
+          {% if project.url %}<a href="{{ project.url }}" target="_blank" rel="noopener" class="arrow">Ver detalles →</a>{% endif %}
+        </div>
+      </article>
+      {% endfor %}
+      <article class="blueprint-card is-cta {% if projects|length <= 1 %}is-lead{% else %}is-support{% endif %}">
+        <div class="blueprint-copy">
+          <span class="blueprint-tag" style="position: static; display: inline-flex; margin-bottom: 0.8rem;">Próximo proyecto</span>
+          <h3>¿Y si el siguiente es el tuyo?</h3>
+          <p>Cuéntame tu idea y le damos forma juntos, desde el diseño hasta la base técnica.</p>
+          <a href="#contacto" class="arrow">Hablemos →</a>
+        </div>
+      </article>
+    </div>
   </div>
 </section>
 
-<section class="stack-section mb-5">
-  <div class="stack-copy">
-    <p class="eyebrow">Stack técnico</p>
-    <h2 class="section-title">Tecnologías que uso en proyectos reales.</h2>
-    <p class="section-copy">Backend con Python y Django, bases de datos, herramientas de desarrollo, diseño web, CMS, redes locales, backups, seguridad informática e inteligencia artificial.</p>
+<section class="sheet grid-field">
+  <span class="sheet-number mono">HOJA 03/05</span>
+  <div class="sheet-inner">
+    <div class="sheet-header reveal">
+      <p class="eyebrow-line">03 <span class="tick">//</span> Bitácora</p>
+      <h2 class="display-heading" style="font-size: clamp(1.9rem, 4vw, 2.9rem); margin-bottom: 0.9rem;">
+        Notas de <em>lo que construyo</em>.
+      </h2>
+      <p class="sheet-copy">Registro de decisiones de diseño, código y aprendizajes, según voy avanzando.</p>
+    </div>
+
+    {% if recent_posts %}
+    <div class="log-list reveal">
+      {% for post in recent_posts %}
+      <article class="log-entry">
+        <time class="log-timestamp mono">{{ post.published_at|date:"d.m.Y" }}</time>
+        <div class="log-body">
+          <h3>{{ post.title }}</h3>
+          <p>{{ post.excerpt|default:post.content|truncatewords:24 }}</p>
+          {% if post.tags.all %}
+          <div class="log-tags">
+            {% for tag in post.tags.all %}<span class="tag-chip">{{ tag.name }}</span>{% endfor %}
+          </div>
+          {% endif %}
+        </div>
+        <a class="log-go" href="{% url 'blog_detail' post.slug %}">Leer →</a>
+      </article>
+      {% endfor %}
+    </div>
+    <div style="margin-top: 2rem;">
+      <a href="{% url 'blog_index' %}" class="btn btn-outline">Ver toda la bitácora</a>
+    </div>
+    {% else %}
+    <p class="sheet-copy">Aún no hay publicaciones. Pronto empezaré a documentar el proceso aquí.</p>
+    {% endif %}
   </div>
-  <div class="stack-marquee" aria-label="Tecnologías principales">
-    <span>Python</span><span>Django</span><span>PostgreSQL</span><span>SQLite</span><span>Bootstrap</span><span>PyCharm</span><span>Linux</span><span>Inteligencia Artificial</span><span>Expo</span><span>JavaScript</span><span>CSS</span><span>GitHub</span><span>XAMPP</span><span>Packet Tracer</span><span>Perfect Backup</span><span>WordPress</span><span>GSAP</span>
-  </div>
-  {% if technologies %}
-  <div class="tech-logo-strip">
-    {% for tech in technologies %}
-      <div class="tech-logo-item">
-        {% if tech.image %}<img src="{{ tech.image.url }}" alt="{{ tech.name }}">{% endif %}
+</section>
+
+<section class="sheet sheet-paper" id="stack">
+  <span class="sheet-number mono">HOJA 04/05</span>
+  <div class="sheet-inner">
+    <div class="sheet-header reveal">
+      <p class="eyebrow-line">04 <span class="tick">//</span> Stack técnico</p>
+      <h2 class="display-heading" style="font-size: clamp(1.9rem, 4vw, 2.9rem); margin-bottom: 0.9rem;">
+        Piezas que <em>uso de verdad</em>.
+      </h2>
+      <p class="sheet-copy">Backend, redes, herramientas de desarrollo y mantenimiento, en proyectos reales.</p>
+    </div>
+
+    <div class="legend-grid reveal">
+      {% for tech in technologies %}
+      <div class="legend-item">
+        <span class="legend-index mono">{{ forloop.counter|stringformat:"02d" }}</span>
+        {% if tech.image %}<img src="{{ tech.image.url }}" alt="">{% endif %}
         <span>{{ tech.name }}</span>
       </div>
-    {% endfor %}
-  </div>
-  {% endif %}
-</section>
-
-<section class="contact-cta mb-5" id="contacto">
-  <div class="contact-visual">
-    <img src="/media/blog/ChatGPT_Image_6_nov_2025_18_17_54.png" alt="Diseño digital moderno">
-    <div class="contact-badge">¿Construimos algo bonito?</div>
-  </div>
-  <div class="contact-panel">
-    <p class="eyebrow">Contacto</p>
-    <h2>Cuéntame qué quieres crear.</h2>
-    <p>Si tienes una idea, una web antigua, necesitas una aplicación o soporte técnico para equipos y redes, te puedo ayudar a darle forma. Ejemplo: “Necesito una web moderna para mi negocio, con formulario, blog, panel para editar contenido y una base técnica segura”.</p>
-
-    <form method="post" action="{% url 'contact' %}" class="contact-form" id="form-contacto">
-      {% csrf_token %}
-      <div class="row g-3">
-        <div class="col-md-6">
-          <label>Nombre</label>
-          <input type="text" name="name" class="form-control" placeholder="Tu nombre" required>
-        </div>
-        <div class="col-md-6">
-          <label>Email</label>
-          <input type="email" name="email" class="form-control" placeholder="tu@email.com" required>
-        </div>
-        <div class="col-md-6">
-          <label>Teléfono</label>
-          <input type="tel" name="phone" id="phoneInput" class="form-control" placeholder="Opcional">
-        </div>
-        <div class="col-12">
-          <label>Mensaje</label>
-          <textarea name="message" rows="5" class="form-control" placeholder="Quiero una web que..." required></textarea>
-        </div>
-        <div class="col-12">
-          <button type="submit" class="btn btn-accent btn-lg w-100">Enviar mensaje</button>
-        </div>
-      </div>
-    </form>
+      {% empty %}
+      <p class="sheet-copy">Cargando el stack desde el panel de administración…</p>
+      {% endfor %}
+    </div>
   </div>
 </section>
 
-{% if success %}<div class="alert alert-success mt-4">Mensaje enviado correctamente. Te respondere pronto.</div>{% endif %}
-{% if error %}<div class="alert alert-danger mt-4">{{ error }}</div>{% endif %}
+<section class="sheet grid-field" id="contacto">
+  <span class="sheet-number mono">HOJA 05/05</span>
+  <div class="sheet-inner">
+    <div class="terminal-block">
+      <div class="reveal">
+        <p class="eyebrow-line">05 <span class="tick">//</span> Terminal de conexión</p>
+        <h2 class="display-heading" style="font-size: clamp(1.9rem, 4vw, 2.9rem); margin-bottom: 0.9rem;">
+          Cuéntame <em>qué quieres crear</em>.
+        </h2>
+        <div class="terminal-intro sheet-copy">
+          <p>
+            Si tienes una idea, una web antigua que renovar, o necesitas soporte técnico para equipos
+            y redes, hablamos y le damos forma. Ejemplo: "necesito una web moderna para mi negocio,
+            con formulario, blog, panel de edición y una base técnica segura".
+          </p>
+        </div>
+        <div class="terminal-meta">
+          <span>→ <a href="mailto:{{ CONTACT_EMAIL|default:'euskodev@gmail.com' }}">{{ CONTACT_EMAIL|default:'euskodev@gmail.com' }}</a></span>
+          <span>→ Colaborador de <strong>euskodev.eus</strong></span>
+          <span>→ Disponible para nuevos proyectos</span>
+        </div>
+      </div>
 
-<div class="modal fade" id="phoneModal" tabindex="-1" aria-labelledby="phoneModalLabel" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered">
-    <div class="modal-content bg-dark text-light border-accent">
-      <div class="modal-header">
-        <h5 class="modal-title" id="phoneModalLabel">¿No quieres dejar tu teléfono?</h5>
-        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      <div class="reveal" style="transition-delay: .1s;">
+        <form method="post" action="{% url 'contact' %}" class="terminal-form" id="form-contacto">
+          {% csrf_token %}
+          <div class="field">
+            <label for="id_name">Nombre</label>
+            <input type="text" name="name" id="id_name" placeholder="Tu nombre" required>
+          </div>
+          <div class="field">
+            <label for="id_email">Email</label>
+            <input type="email" name="email" id="id_email" placeholder="tu@email.com" required>
+          </div>
+          <div class="field">
+            <label for="phoneInput">Teléfono</label>
+            <input type="tel" name="phone" id="phoneInput" placeholder="Opcional">
+          </div>
+          <div class="field">
+            <label for="id_message">Mensaje</label>
+            <textarea name="message" id="id_message" rows="5" placeholder="Quiero una web que…" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-plug">Enviar mensaje →</button>
+
+          {% if success %}<div class="alert-line ok">Mensaje enviado correctamente. Te responderé pronto.</div>{% endif %}
+          {% if error %}<div class="alert-line err">{{ error }}</div>{% endif %}
+        </form>
       </div>
-      <div class="modal-body">Dejar tu número facilita que podamos contactarte mas rápido. ¿Deseas agregarlo?</div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-outline-light" data-bs-dismiss="modal">Omitir</button>
-        <button type="button" class="btn btn-accent" id="agregarTelefonoBtn">Agregar número</button>
-      </div>
+    </div>
+  </div>
+</section>
+
+<div class="modal-veil" id="phoneModal">
+  <div class="modal-box">
+    <h3>¿Sin teléfono?</h3>
+    <p>Dejar tu número facilita que pueda contactarte más rápido. ¿Quieres añadirlo antes de enviar?</p>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-outline" data-modal-skip>Enviar igual</button>
+      <button type="button" class="btn btn-plug" data-modal-fill>Añadir número</button>
     </div>
   </div>
 </div>
 
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-  const form = document.getElementById('form-contacto');
-  const phoneInput = document.getElementById('phoneInput');
-  const modalElement = document.getElementById('phoneModal');
-  const agregarBtn = document.getElementById('agregarTelefonoBtn');
-  let enviarFormulario = false;
-
-  if (!form || !phoneInput || !modalElement || !agregarBtn) return;
-
-  const modal = new bootstrap.Modal(modalElement);
-  form.addEventListener('submit', function (e) {
-    if (!enviarFormulario && phoneInput.value.trim() === '') {
-      e.preventDefault();
-      modal.show();
-    }
-  });
-  agregarBtn.addEventListener('click', function () {
-    modal.hide();
-    phoneInput.focus();
-  });
-  modalElement.querySelector('.btn-outline-light').addEventListener('click', function () {
-    enviarFormulario = true;
-    form.submit();
-  });
-});
-</script>
 {% endblock %}

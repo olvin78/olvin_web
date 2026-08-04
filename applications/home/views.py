@@ -4,15 +4,19 @@ from django.conf import settings
 from django.views.decorators.csrf import csrf_exempt
 from applications.portfolio.models import Project
 from applications.technologies.models import Technology
+from applications.blog.models import Post
+
+
+def _base_context():
+    return {
+        'projects': Project.objects.all(),
+        'technologies': Technology.objects.all(),
+        'recent_posts': Post.objects.filter(is_published=True).order_by('-published_at')[:3],
+    }
 
 
 def index_view(request):
-    projects = Project.objects.all()
-    technologies = Technology.objects.all()
-    return render(request, 'home/index.html', {
-        'projects': projects,
-        'technologies': technologies,
-    })
+    return render(request, 'home/index.html', _base_context())
 
 
 @csrf_exempt
@@ -38,19 +42,11 @@ Mensaje:
                 recipient_list=[settings.DEFAULT_FROM_EMAIL],
                 fail_silently=False,
             )
-            return render(request, 'home/index.html', {
-                'success': True,
-                'projects': Project.objects.all(),
-                'technologies': Technology.objects.all(),
-            })
+            return render(request, 'home/index.html', {**_base_context(), 'success': True})
         except Exception as e:
             return render(request, 'home/index.html', {
+                **_base_context(),
                 'error': f'❌ Hubo un error al enviar tu mensaje: {e}',
-                'projects': Project.objects.all(),
-                'technologies': Technology.objects.all(),
             })
 
-    return render(request, 'home/index.html', {
-        'projects': Project.objects.all(),
-        'technologies': Technology.objects.all(),
-    })
+    return render(request, 'home/index.html', _base_context())
