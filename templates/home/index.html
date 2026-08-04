@@ -126,7 +126,7 @@
         </div>
       </article>
       {% endfor %}
-      <article class="blueprint-card is-cta {% if projects|length <= 1 %}is-lead{% else %}is-support{% endif %}">
+      <article class="blueprint-card is-cta {% if projects|length == 0 %}is-lead{% else %}is-support{% endif %}">
         <div class="blueprint-copy">
           <span class="blueprint-tag" style="position: static; display: inline-flex; margin-bottom: 0.8rem;">Próximo proyecto</span>
           <h3>¿Y si el siguiente es el tuyo?</h3>
