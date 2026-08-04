@@ -468,6 +468,11 @@ img { max-width: 100%; display: block; }
     align-items: center;
 }
 
+.schema-copy p {
+    text-align: justify;
+    hyphens: auto;
+}
+
 .schema-copy p + p { margin-top: 1rem; }
 
 .schema-tags {
@@ -784,6 +789,11 @@ img { max-width: 100%; display: block; }
     align-items: start;
 }
 
+.terminal-intro p {
+    text-align: justify;
+    hyphens: auto;
+}
+
 .terminal-intro p + p { margin-top: 1rem; }
 
 .terminal-meta {
@@ -1064,7 +1074,11 @@ img { max-width: 100%; display: block; }
     color: rgba(237, 243, 255, 0.92);
 }
 
-.post-body p { margin-bottom: 1.2rem; }
+.post-body p {
+    margin-bottom: 1.2rem;
+    text-align: justify;
+    hyphens: auto;
+}
 
 .post-body h2, .post-body h3 { font-family: var(--font-display); color: var(--trace); }
 
