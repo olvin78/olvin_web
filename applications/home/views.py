@@ -40,7 +40,7 @@ Mensaje:
                 subject=f'📩 Nuevo mensaje de {name} web olvin',
                 message=full_message,
                 from_email=settings.DEFAULT_FROM_EMAIL,
-                recipient_list=[settings.DEFAULT_FROM_EMAIL],
+                recipient_list=[settings.CONTACT_EMAIL],
                 fail_silently=False,
             )
             return render(request, 'home/index.html', {**_base_context(), 'success': True})
