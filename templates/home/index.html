@@ -2,6 +2,8 @@
 
 {% block title %}Olvin Duarte — Desarrollo web, sistemas y redes{% endblock %}
 
+{% block og_image %}{% if projects.first.image %}{{ request.scheme }}://{{ request.get_host }}{{ projects.first.image.url }}{% else %}{{ block.super }}{% endif %}{% endblock %}
+
 {% block hero %}
 <!-- ============ HERO — presentación + ficha tipo datasheet ============ -->
 <section class="hero grid-field">
@@ -115,7 +117,7 @@
         {% if project.image %}
           <img src="{{ project.image.url }}" alt="{{ project.title }}" loading="lazy">
         {% else %}
-          <img src="/media/portfolio/ChatGPT_Image_21_sept_2025_23_08_35.jpg" alt="{{ project.title }}" loading="lazy">
+          <img src="/media/portfolio/background.webp" alt="{{ project.title }}" loading="lazy">
         {% endif %}
         <span class="blueprint-tag">Proyecto</span>
         <div class="blueprint-copy">
@@ -227,6 +229,20 @@
           <span>→ <a href="mailto:{{ CONTACT_EMAIL|default:'euskodev@gmail.com' }}">{{ CONTACT_EMAIL|default:'euskodev@gmail.com' }}</a></span>
           <span>→ Colaborador de <strong>euskodev.eus</strong></span>
           <span>→ Disponible para nuevos proyectos</span>
+        </div>
+        <div class="social-row">
+          <a href="https://github.com/olvin78" target="_blank" rel="noopener" aria-label="GitHub de Olvin Duarte">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 2.89-.39c.98 0 1.97.13 2.89.39 2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.66.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.67.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+            GitHub
+          </a>
+          <a href="mailto:{{ CONTACT_EMAIL|default:'euskodev@gmail.com' }}" aria-label="Email de Olvin Duarte">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2Zm0 4-8 5-8-5V6l8 5 8-5v2Z"/></svg>
+            Email
+          </a>
+          <a href="https://euskodev.eus" target="_blank" rel="noopener" aria-label="Web de euskodev">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.55 2A5.55 5.55 0 0 0 2 11.16L1 20.74a.5.5 0 0 0 .55.56l9.58-1.06A5.55 5.55 0 0 0 20.45 14L22 3.55A.5.5 0 0 0 21.45 3L3.55 2Zm4.36 8.35A4.16 4.16 0 0 1 12 6.14v1.3a2.86 2.86 0 0 0-3.23 4.9l-1.2.14a4.16 4.16 0 0 1 .34-2.13Zm6.88 3.15a4.16 4.16 0 0 1-4.1 4.21l-.72-.04a2.86 2.86 0 0 0 1.42-1.64 4.2 4.2 0 0 1-1.1-4.5l.9.14a2.86 2.86 0 0 0 3.6 1.83Z" transform="rotate(45 12 12)"/></svg>
+            euskodev.eus
+          </a>
         </div>
       </div>
 

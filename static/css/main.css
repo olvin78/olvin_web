@@ -811,6 +811,40 @@ img { max-width: 100%; display: block; }
 
 .terminal-meta a:hover { text-decoration: underline; }
 
+.social-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    margin-top: 1.6rem;
+}
+
+.social-row a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.55rem 0.95rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: rgba(16, 38, 63, 0.4);
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+
+.social-row a svg {
+    width: 17px;
+    height: 17px;
+    flex: none;
+}
+
+.social-row a:hover {
+    border-color: var(--trace);
+    color: var(--trace);
+    background: rgba(94, 234, 212, 0.08);
+    transform: translateY(-2px);
+}
+
 .terminal-form {
     border: 1px solid var(--line-strong);
     border-radius: var(--radius);

@@ -19,6 +19,7 @@ from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib.sitemaps.views import sitemap
+from django.views.generic import RedirectView
 
 from .sitemaps import StaticViewSitemap, BlogPostSitemap
 from applications.home.views import robots_txt
@@ -32,6 +33,7 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include('applications.home.urls')),
     path('blog/', include('applications.blog.urls')),
+    path('inicio/', RedirectView.as_view(url='/', permanent=True), name='inicio_redirect'),
 
     # SEO: mapa del sitio para buscadores + robots.txt
     path('sitemap.xml', sitemap, {'sitemaps': sitemaps}, name='sitemap'),

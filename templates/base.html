@@ -18,7 +18,7 @@
     <meta property="og:site_name" content="Olvin Duarte">
     <meta property="og:title" content="{% block og_title %}Olvin Duarte — Desarrollo web, sistemas y redes{% endblock %}">
     <meta property="og:description" content="{% block og_description %}Ficha técnica personal: proyectos, bitácora y contacto de Olvin Duarte.{% endblock %}">
-    <meta property="og:image" content="{% block og_image %}{{ request.scheme }}://{{ request.get_host }}/media/portfolio/ChatGPT_Image_21_sept_2025_23_08_35.jpg{% endblock %}">
+    <meta property="og:image" content="{% block og_image %}{{ request.scheme }}://{{ request.get_host }}/media/portfolio/background.webp{% endblock %}">
     <meta property="og:url" content="{{ request.build_absolute_uri }}">
     <meta name="twitter:card" content="summary_large_image">
 
@@ -77,6 +77,7 @@
         <a href="{% url 'home' %}">Inicio</a>
         <a href="{% url 'blog_index' %}">Bitácora</a>
         <a href="{% url 'home' %}#contacto">Contacto</a>
+        <a href="https://github.com/olvin78" target="_blank" rel="noopener">GitHub</a>
         <span>Rev. blueprint-01</span>
     </div>
 </footer>
