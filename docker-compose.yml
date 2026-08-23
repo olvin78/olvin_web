@@ -1,0 +1,37 @@
+services:
+  web:
+    build: .
+    container_name: olvin_web
+    restart: unless-stopped
+    command: >
+      sh -c "python manage.py migrate --noinput &&
+             python manage.py collectstatic --noinput &&
+             gunicorn personal_olvin.wsgi:application --bind 0.0.0.0:8000 --workers 3 --timeout 120"
+    env_file:
+      - .env
+    volumes:
+      - ./db.sqlite3:/app/db.sqlite3
+      - static_files:/app/staticfiles
+      - media_data:/app/media
+    environment:
+      - DEBUG=false
+      - DJANGO_ALLOWED_HOSTS=olvinduarte.com,www.olvinduarte.com,192.168.1.51,localhost
+    expose:
+      - "8000"
+
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: olvin_nginx
+    restart: unless-stopped
+    depends_on:
+      - web
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - static_files:/app/staticfiles:ro
+      - media_data:/app/media:ro
+    ports:
+      - "127.0.0.1:8002:80"
+
+volumes:
+  static_files:
+  media_data:
