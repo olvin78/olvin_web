@@ -158,7 +158,14 @@
     <div class="log-list reveal">
       {% for post in recent_posts %}
       <article class="log-entry">
-        <time class="log-timestamp mono">{{ post.published_at|date:"d.m.Y" }}</time>
+        <div class="log-meta" style="display: flex; flex-direction: column; gap: 0.5rem;">
+          {% if post.main_image %}
+          <a href="{% url 'blog_detail' post.slug %}" style="display: block;">
+            <img src="{{ post.main_image.url }}" alt="{{ post.title }}" style="width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 4px;">
+          </a>
+          {% endif %}
+          <time class="log-timestamp mono">{{ post.published_at|date:"d.m.Y" }}</time>
+        </div>
         <div class="log-body">
           <h3>{{ post.title }}</h3>
           <p>{{ post.excerpt|default:post.content|truncatewords:24 }}</p>

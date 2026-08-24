@@ -30,12 +30,24 @@
 <section class="sheet grid-field">
   <div class="sheet-inner">
     <article class="post-body reveal is-visible">
-      {{ post.content|linebreaks }}
+      {% for block in content_blocks %}
+        {% if block.type == 'imggrid' %}
+        <div class="post-img-grid post-img-grid--{{ block.count }}">
+          {% for img in block.images %}
+          <figure class="post-inline-img">
+            <img src="{{ img.url }}" alt="{{ img.caption }}" loading="lazy">
+          </figure>
+          {% endfor %}
+        </div>
+        {% else %}
+          {{ block.text|linebreaks }}
+        {% endif %}
+      {% endfor %}
     </article>
 
     {% if related_posts %}
     <div class="post-body">
-      <h3 class="display-heading" style="font-size: 1.5rem; margin-top: 3rem;">Artículos relacionados</h3>
+      <h3 class="display-heading" style="font-size: 1.5rem; margin-top: 1.5rem;">Artículos relacionados</h3>
       <div class="related-row">
         {% for item in related_posts %}
         <article class="related-card">
@@ -45,7 +57,7 @@
           </div>
           {% endif %}
           <div class="related-body">
-            <h4>{{ item.title }}</h4>
+            <h4>{{ item.title|truncatechars:55 }}</h4>
             <a href="{% url 'blog_detail' item.slug %}" class="mono" style="color: var(--trace); font-size: .82rem;">Leer artículo →</a>
           </div>
         </article>
