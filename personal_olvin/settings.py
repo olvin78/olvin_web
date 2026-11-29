@@ -16,6 +16,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = os.environ.get("SECRET_KEY", "django-insecure-cambiar-en-produccion")
 DEBUG = os.environ.get("DEBUG", "false").lower() in ("1", "true", "yes")
 ALLOWED_HOSTS = ["*"]
+CSRF_TRUSTED_ORIGINS = ["https://olvinduarte.com", "https://www.olvinduarte.com", "http://olvinduarte.com", "http://www.olvinduarte.com"]
 
 # APPLICATIONS
 INSTALLED_APPS = [
